@@ -903,7 +903,7 @@ jobs:
         echo "FILE_DATE=_$(date +"%Y%m%d%H%M")" >> $GITHUB_ENV
 
     - name: 校验 SSR Plus iptables 透明代理兼容
-      if: false
+      if: steps.compile.outputs.status == 'skip_ssrplus'
       run: |
         set -Eeuo pipefail
         cd openwrt/openwrt-18.06/siflower/openwrt-18.06
