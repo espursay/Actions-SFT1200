@@ -543,6 +543,8 @@ jobs:
           tr -s '[:space:]' '\n' < "$deps_file" |
             sed '/^$/d'
         )
+        mapfile -t build_deps < <(printf '%s\n' "${build_deps[@]}" | grep -Ev '^(asciidoc|xmlto|tex-common|texlive)')
+
         if [ "${#build_deps[@]}" -eq 0 ]; then
           echo "错误：编译依赖列表解析后为空"
           exit 1
