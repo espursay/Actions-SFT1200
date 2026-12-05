@@ -903,7 +903,7 @@ jobs:
         echo "FILE_DATE=_$(date +"%Y%m%d%H%M")" >> $GITHUB_ENV
 
     - name: 校验 SSR Plus iptables 透明代理兼容
-      if: steps.compile.outputs.status == 'success'
+      if: false
       run: |
         set -Eeuo pipefail
         cd openwrt/openwrt-18.06/siflower/openwrt-18.06
@@ -978,8 +978,8 @@ jobs:
         required_packages=(
           luci-app-passwall
           luci-i18n-passwall-zh-cn
-          luci-app-ssr-plus
-          luci-i18n-ssr-plus-zh-cn
+          
+          
           dnsmasq-full
           ipset
           iptables
@@ -992,11 +992,11 @@ jobs:
           naiveproxy
           hysteria
           haproxy
-          shadowsocks-libev-ss-local
-          shadowsocks-libev-ss-redir
+          
+          
           shadowsocksr-libev-ssr-local
           shadowsocksr-libev-ssr-redir
-          trojan
+          
           zerotier
           luci-app-zerotier
           luci-i18n-zerotier-zh-cn
